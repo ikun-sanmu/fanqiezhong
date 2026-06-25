@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="window-controls">
+    <button id="pinBtn" class="win-btn pin-btn" title="窗口置顶">📌</button>
+    <span class="drag-region">🍅 番茄钟</span>
+    <button id="minBtn" class="win-btn" title="最小化">─</button>
+    <button id="closeBtn" class="win-btn close-btn" title="关闭">✕</button>
+  </div>
+
+  <div class="container">
+    <!-- 模式选择 -->
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="pomodoro">专注</button>
+      <button class="mode-btn" data-mode="shortBreak">短休</button>
+      <button class="mode-btn" data-mode="longBreak">长休</button>
+    </div>
+
+    <!-- 计时器 -->
+    <div class="timer-display">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-bg" cx="100" cy="100" r="88"/>
+        <circle class="progress-fill" cx="100" cy="100" r="88"
+                style="stroke-dasharray: 553.1; stroke-dashoffset: 0;"
+                id="progressCircle"/>
+      </svg>
+      <div class="timer-text">
+        <span id="timerDisplay">25:00</span>
+        <span id="phaseLabel" class="phase-label">专注时间</span>
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="startBtn" class="ctrl-btn primary">开始</button>
+      <button id="resetBtn" class="ctrl-btn secondary">重置</button>
+    </div>
+
+    <!-- 任务输入 -->
+    <div class="task-section">
+      <input type="text" id="taskInput" placeholder="当前任务名称（可选）" maxlength="50">
+    </div>
+
+    <!-- 统计 -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="pomodoroCount">0</span>
+        <span class="stat-label">完成番茄</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="sessionCount">0/4</span>
+        <span class="stat-label">本轮会话</span>
+      </div>
+    </div>
+
+    <!-- 设置 -->
+    <div class="settings-toggle" id="settingsToggle">
+      ⚙️ 设置
+    </div>
+    <div class="settings-panel hidden" id="settingsPanel">
+      <div class="setting-row">
+        <label>专注时长</label>
+        <input type="number" id="pomodoroTime" value="25" min="1" max="120"> 分钟
+      </div>
+      <div class="setting-row">
+        <label>短休时长</label>
+        <input type="number" id="shortBreakTime" value="5" min="1" max="60"> 分钟
+      </div>
+      <div class="setting-row">
+        <label>长休时长</label>
+        <input type="number" id="longBreakTime" value="15" min="1" max="120"> 分钟
+      </div>
+      <div class="setting-row">
+        <label>长休间隔</label>
+        <input type="number" id="longBreakInterval" value="4" min="1" max="10"> 个番茄
+      </div>
+      <button id="saveSettingsBtn" class="ctrl-btn secondary settings-save">保存设置</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
